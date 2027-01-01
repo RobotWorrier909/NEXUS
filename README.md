@@ -2,7 +2,7 @@
 
 <img src="NEXUS_GitHub_Repository/assets/nexus-banner.svg" alt="NEXUS — Beyond the conventional cursor" width="100%">
 
-### A cursor is an interface. What if it could become an experience?
+### REDSTONE MOTION LAB · A cursor is an interface. What if it could become an experience?
 
 **NEXUS** is an experimental human–computer interaction project exploring a fluid, crystalline pointer shaped by movement, momentum, and context.
 
@@ -18,7 +18,7 @@ Traditional pointers report position. NEXUS explores how a pointer might communi
 
 The current prototype experiments with a chain of individual crystalline facets that follow the pointer with lag and momentum. The visual language combines translucent geometry, cyan highlights, and a blue-to-violet gradient.
 
-> Not just a pointer. A presence in motion.
+> Not just a pointer. A presence in motion. Like a redstone signal, movement becomes a visible chain reaction.
 
 ## Prototype
 
