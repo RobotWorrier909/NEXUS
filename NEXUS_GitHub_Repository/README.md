@@ -1,83 +1,112 @@
-# NEXUS
-### Beyond the Conventional Cursor
+<div align="center">
 
-*A new way to interact with the digital world.*
+<img src="assets/nexus-banner.svg" alt="NEXUS — Beyond the Conventional Cursor" width="100%">
 
----
+### A different way to inhabit the desktop.
 
-## The Idea
+**NEXUS** is an experimental cursor concept exploring what happens when a pointer stops behaving like an icon and starts behaving like a living, responsive digital organism.
 
-The conventional mouse cursor has remained fundamentally unchanged for decades. It is functional, predictable, and efficient—but it has always felt limited to me.
+[Vision](#the-vision) · [Design language](#design-language) · [Development](#development-status) · [Roadmap](#roadmap)
 
-I often found myself frustrated with the rigid, mechanical nature of mouse interaction. A static arrow moving across a screen felt disconnected from the fluidity of human movement. I wanted something that felt more alive, more responsive, and more deeply connected to the way I interact with a computer.
-
-Instead of accepting the cursor as an unchangeable part of the desktop experience, I started asking a different question:
-
-**What if the cursor wasn't just a pointer, but a living digital entity?**
-
-That question became NEXUS.
-
-## What Is NEXUS?
-
-NEXUS is an experimental cursor concept that reimagines the traditional pointer as a dynamic swarm of tiny crystalline particles.
-
-Rather than behaving like a rigid icon, the cursor is envisioned as an organic formation that responds to movement, speed, direction, and interaction.
-
-Its particles form a unified organism:
-- A leading structure that guides movement.
-- A fluid body that follows with natural motion.
-- A tapered tail that responds to momentum.
-- Individual crystals that move and adapt rather than behaving as a rigid shape.
-- Smooth transformations between different interaction states.
-
-The goal is not simply to make the cursor look different.
-
-**The goal is to make computer interaction feel different.**
-
-## The Vision
-
-NEXUS aims to evolve into a fully adaptive cursor system with:
-
-- **Fluid movement:** Natural acceleration, momentum, turning, and deceleration.
-- **Living particle behavior:** Crystals that behave as individual elements of a connected organism.
-- **Adaptive forms:** The cursor changes shape according to the context of interaction.
-- **Context-aware transformations:** Different forms for text editing, selection, hovering, precision work, and other actions.
-- **Responsive visual feedback:** Movement speed, intent, and interaction reflected through the cursor's behavior.
-- **Native integration:** A seamless experience integrated into the operating system rather than an isolated visual overlay.
-
-## Current Stage
-
-NEXUS is in its early experimental development stage.
-
-The existing Windows prototypes have explored cursor integration, particle-based visuals, directional movement, crystal-chain behavior, and text-caret transformation.
-
-These prototypes provide a starting point for the larger vision, but the complete fluid interaction system and its underlying movement behavior are still evolving.
-
-This is an ongoing experiment in both visual design and interaction mechanics.
-
-## Where NEXUS Is Heading
-
-The long-term direction is to move beyond a decorative cursor and build a responsive digital organism that can serve as a new interaction layer.
-
-Future development will focus on:
-
-1. Refining individual crystal movement and continuous chain behavior.
-2. Developing more natural momentum, turns, and directional transitions.
-3. Preserving fluidity while adapting to different cursor states.
-4. Exploring context-sensitive morphing and interaction feedback.
-5. Improving operating-system integration and reliability.
-6. Investigating how this interaction concept could expand beyond the cursor itself.
-
-## Why This Project Exists
-
-NEXUS began with personal frustration, curiosity, and the desire to change something that most people simply accept.
-
-It is an exploration of whether a familiar interface element can become something more expressive, adaptive, and intuitive.
-
-This is not about replacing a cursor with another static design.
-
-**It is about questioning what a cursor could become.**
+</div>
 
 ---
 
-*An evolving experiment. A different perspective on interaction. A step beyond the conventional pointer.*
+## The question
+
+The computer cursor is one of the most familiar parts of the desktop—and one of the least questioned.
+
+For decades, it has remained a small, rigid symbol. NEXUS began with a simple thought:
+
+> **What if the cursor could express movement instead of merely reporting position?**
+
+What if it had momentum, a sense of direction, a body that followed naturally, and forms that adapted to the task?
+
+NEXUS is an exploration of that possibility.
+
+## The vision
+
+NEXUS reimagines the pointer as a fluid swarm of tiny crystalline elements. The crystals are individual, but their motion creates one continuous presence.
+
+| Element | Intended behaviour |
+|---|---|
+| **Leading structure** | Establishes direction and guides the formation. |
+| **Fluid body** | Follows with inertia, delay, and organic curvature. |
+| **Tapered tail** | Stretches and responds to speed and momentum. |
+| **Adaptive crystals** | Shift, rotate, and reposition as connected individuals. |
+| **Contextual forms** | Transform for text, selection, hovering, and precision tasks. |
+
+The objective is not a decorative skin over the pointer. It is a new interaction language.
+
+## Design language
+
+<div align="center">
+
+| 01 · MOTION | 02 · MATERIAL | 03 · RESPONSE |
+|:---:|:---:|:---:|
+| Momentum with continuity | Faceted crystalline fragments | Forms shaped by intent |
+| Smooth turns and deceleration | Cyan, electric blue, violet | Context-aware transitions |
+
+</div>
+
+**Visual direction**
+- Deep, quiet backgrounds with luminous crystal accents.
+- Translucent, faceted geometry rather than a single glowing blob.
+- A cyan-to-violet colour progression with restrained highlights.
+- Organic movement: no rigid chain, mechanical snapping, or abrupt state changes.
+
+## Development status
+
+NEXUS is an early-stage experiment. The repository currently contains a small **Qt 6 / C++17 visual prototype** intended to explore a transparent overlay and a follower-chain crystal model.
+
+The prototype is not yet a complete desktop cursor replacement. In particular, Wayland compositors can restrict global pointer observation, overlay placement, and native cursor integration. Behaviour may differ across desktop environments.
+
+### Current prototype
+
+- Qt 6 Widgets and C++17
+- Screen-sized transparent overlay window
+- Timer-driven animation loop
+- Individual crystal follower simulation
+- Faceted polygon rendering with cyan / blue / violet colours
+
+## Build the prototype
+
+### Requirements
+
+- C++17 compiler
+- CMake 3.21+
+- Qt 6 development packages: Core, Gui, Widgets
+
+### Build
+
+```bash
+cmake -S NEXUS_GitHub_Repository -B build
+cmake --build build
+```
+
+Run the generated `nexus` executable from the build directory.
+
+> **Platform note:** This is an experimental overlay prototype, not a guaranteed global cursor replacement. Wayland security and compositor policies may prevent the expected behaviour.
+
+## Roadmap
+
+- [ ] Refine crystal geometry, material response, and visual hierarchy.
+- [ ] Develop a continuous, physically coherent swarm model.
+- [ ] Improve turning, acceleration, deceleration, and rest behaviour.
+- [ ] Design context-sensitive text and interaction morphs.
+- [ ] Investigate reliable compositor-native integration.
+- [ ] Add demonstrations, recordings, and reproducible test cases.
+
+## Why NEXUS exists
+
+NEXUS comes from curiosity about an interface element that almost everyone accepts as finished.
+
+It is an attempt to question that assumption—to explore whether a cursor can feel less like a tool moving over a screen and more like an extension of the user's movement.
+
+<div align="center">
+
+**Not just a pointer. A presence in motion.**
+
+<sub>NEXUS · An evolving experiment in human–computer interaction</sub>
+
+</div>
