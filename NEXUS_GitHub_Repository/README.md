@@ -4,9 +4,9 @@
 
 ### A different way to inhabit the desktop.
 
-**NEXUS** is an experimental cursor concept exploring what happens when a pointer stops behaving like an icon and starts behaving like a living, responsive digital organism.
+**NEXUS** is an experimental cursor concept exploring what happens when a pointer stops behaving like an icon and starts behaving like a responsive digital form.
 
-[Vision](#the-vision) · [Design language](#design-language) · [Development](#development-status) · [Roadmap](#roadmap)
+[The vision](#the-vision) · [Design language](#design-language) · [Prototype](#current-prototype) · [Build](#build-the-prototype) · [Roadmap](#roadmap)
 
 </div>
 
@@ -40,16 +40,13 @@ The objective is not a decorative skin over the pointer. It is a new interaction
 
 ## Design language
 
-<div align="center">
-
 | 01 · MOTION | 02 · MATERIAL | 03 · RESPONSE |
 |:---:|:---:|:---:|
 | Momentum with continuity | Faceted crystalline fragments | Forms shaped by intent |
 | Smooth turns and deceleration | Cyan, electric blue, violet | Context-aware transitions |
 
-</div>
-
 **Visual direction**
+
 - Deep, quiet backgrounds with luminous crystal accents.
 - Translucent, faceted geometry rather than a single glowing blob.
 - A cyan-to-violet colour progression with restrained highlights.
@@ -63,30 +60,53 @@ The prototype is not yet a complete desktop cursor replacement. In particular, W
 
 ### Current prototype
 
-- Qt 6 Widgets and C++17
-- Screen-sized transparent overlay window
-- Timer-driven animation loop
-- Individual crystal follower simulation
-- Faceted polygon rendering with cyan / blue / violet colours
+- Qt 6 Widgets and C++17.
+- Screen-sized transparent overlay window.
+- Timer-driven animation loop, configured for an approximately 60 Hz update interval.
+- Pointer position sampled through Qt.
+- A leading crystal followed by individually simulated follower crystals.
+- Damped follower motion, speed-dependent spacing, and a soft link-length correction.
+- Faceted polygon rendering with cyan, blue, and violet colours.
+
+### How the current motion model works
+
+The prototype is intentionally small. Its current update loop can be understood as four stages:
+
+1. **Sample:** the timer reads the current pointer position.
+2. **Lead:** the first crystal is placed at the sampled pointer position.
+3. **Follow:** each remaining crystal moves toward a target behind its immediate predecessor. A spring-like correction and velocity damping create lag and continuity.
+4. **Render:** QPainter draws the connecting glow and individual polygon facets.
+
+This is a follower-chain experiment, not a full physical particle simulation. It provides a base for testing the visual language before more complex motion and interaction models are introduced.
 
 ## Build the prototype
 
 ### Requirements
 
-- C++17 compiler
-- CMake 3.21+
-- Qt 6 development packages: Core, Gui, Widgets
+- C++17 compiler.
+- CMake 3.21 or newer.
+- Qt 6 development packages: Core, Gui, Widgets.
 
 ### Build
+
+Run these commands from the repository root:
 
 ```bash
 cmake -S NEXUS_GitHub_Repository -B build
 cmake --build build
 ```
 
-Run the generated `nexus` executable from the build directory.
+Run the generated executable:
 
-> **Platform note:** This is an experimental overlay prototype, not a guaranteed global cursor replacement. Wayland security and compositor policies may prevent the expected behaviour.
+```bash
+./build/nexus
+```
+
+Press **Escape** to close the prototype.
+
+### Platform note
+
+The prototype uses a transparent, always-on-top Qt window and samples pointer coordinates through Qt. This does not guarantee a system-wide cursor replacement. Wayland security and compositor policies may prevent global pointer tracking, reliable overlay placement, or native cursor integration. Test behaviour on the target compositor rather than assuming identical behaviour across desktops.
 
 ## Roadmap
 
