@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="assets/redstone-lab-banner.svg" alt="NEXUS redstone motion lab" width="100%"/>
+
+</div>
+
 <div align="center">\n\n<img src="assets/nexus-banner.svg" alt="NEXUS redstone motion lab" width="100%">
 
 <img src="assets/nexus-banner.svg" alt="NEXUS — Beyond the Conventional Cursor" width="100%">
