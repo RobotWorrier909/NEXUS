@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="NEXUS_GitHub_Repository/assets/redstone-lab-banner.svg" alt="NEXUS — Beyond the conventional cursor" width="100%">
+<img src="https://raw.githubusercontent.com/RobotWorrier909/RobotWorrier909/main/assets/NEXUS%20Neon%20AI%20Workstation%20Library.png" alt="NEXUS — Beyond the conventional cursor" width="100%">
 
 ### REDSTONE MOTION LAB · A cursor is an interface. What if it could become an experience?
 
